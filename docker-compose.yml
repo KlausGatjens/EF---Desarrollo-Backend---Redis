@@ -1,0 +1,24 @@
+# Redis con la configuración de este repositorio (opcional: requiere Docker).
+#   docker compose up -d
+#   docker compose exec redis redis-cli PING
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: coworking-redis
+    # Dentro del contenedor se escucha en todas las interfaces; el puerto solo
+    # se publica en 127.0.0.1, así que solo es accesible desde esta PC.
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--bind", "0.0.0.0", "--protected-mode", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - ./config/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - ./scripts:/scripts:ro
+      - redis-datos:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "PING"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  redis-datos:

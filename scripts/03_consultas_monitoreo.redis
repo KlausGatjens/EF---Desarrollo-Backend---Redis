@@ -1,0 +1,26 @@
+ECHO "== 1. Todas las claves de la aplicacion (SCAN, no bloquea como KEYS) =="
+SCAN 0 MATCH coworking:* COUNT 1000
+
+ECHO "== 2. Cache del catalogo =="
+SCAN 0 MATCH coworking:cache:* COUNT 1000
+GET coworking:cache:sedes
+TTL coworking:cache:sedes
+
+ECHO "== 3. Disponibilidad de la Sala Pacifico en cache (una clave por dia) =="
+SCAN 0 MATCH coworking:cache:disponibilidad:20000000-0000-4000-8000-000000000001:* COUNT 1000
+
+ECHO "== 4. Sesiones activas (una por usuario de Keycloak) =="
+SCAN 0 MATCH coworking:sesion:* COUNT 1000
+
+ECHO "== 5. Tokens revocados por cierre de sesion =="
+SCAN 0 MATCH coworking:token:revocado:* COUNT 1000
+
+ECHO "== 6. Metricas de peticiones (un hash por dia) =="
+SCAN 0 MATCH coworking:metricas:* COUNT 1000
+
+ECHO "== 7. Tipo y memoria de una clave =="
+TYPE coworking:cache:sedes
+MEMORY USAGE coworking:cache:sedes
+
+ECHO "== 8. Estadisticas de aciertos de cache (keyspace_hits / keyspace_misses) =="
+INFO stats

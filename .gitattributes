@@ -1,0 +1,6 @@
+# Los scripts de Redis se ejecutan también en Linux/Docker: fin de línea LF.
+*.redis text eol=lf
+*.lua   text eol=lf
+*.conf  text eol=lf
+*.acl   text eol=lf
+*.yml   text eol=lf

@@ -1,0 +1,21 @@
+# =====================================================================
+#  Usuarios de Redis (ACL, Redis 6 o superior) - OPCIONAL
+#  Se activa con "aclfile ./config/users.acl" en redis.conf.
+#  Reemplazar las contraseñas antes de usarlo.
+# =====================================================================
+
+# Usuario por defecto: deshabilitado para obligar a autenticarse.
+user default off
+
+# Usuario de la API NestJS:
+#  ~coworking:*         solo puede leer/escribir claves con el prefijo de la app
+#  +@read +@write       GET, SET, HINCRBY, HGETALL, ...
+#  +@keyspace           DEL, EXISTS, EXPIRE, SCAN, ...
+#  +@transaction        MULTI / EXEC (métricas)
+#  +@connection         PING, SELECT, HELLO, CLIENT
+#  -@dangerous          bloquea FLUSHALL, FLUSHDB, KEYS, CONFIG, DEBUG, ...
+#  +info                el cliente ioredis lo usa para comprobar que Redis está listo
+user coworking-api on >CAMBIAR_CLAVE_API ~coworking:* +@read +@write +@keyspace +@transaction +@connection -@dangerous +info
+
+# Administrador para mantenimiento (redis-cli, Redis Insight).
+user admin on >CAMBIAR_CLAVE_ADMIN ~* &* +@all

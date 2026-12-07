@@ -1,0 +1,15 @@
+ECHO "== 1. Conexion =="
+PING
+
+ECHO "== 2. Version del servidor =="
+INFO server
+
+ECHO "== 3. Memoria (maxmemory y politica de expulsion) =="
+CONFIG GET maxmemory
+CONFIG GET maxmemory-policy
+
+ECHO "== 4. Persistencia (AOF) =="
+CONFIG GET appendonly
+
+ECHO "== 5. Claves de la aplicacion por base de datos =="
+INFO keyspace
